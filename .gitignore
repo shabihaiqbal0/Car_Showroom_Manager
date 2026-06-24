@@ -1,0 +1,33 @@
+# Environment variables (keep secrets out of git)
+.env
+
+# SQLite database (local data only — ephemeral on Cloud)
+showroom.db
+*.db
+*.sqlite3
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Streamlit secrets (NEVER commit — config.toml IS committed)
+.streamlit/secrets.toml
