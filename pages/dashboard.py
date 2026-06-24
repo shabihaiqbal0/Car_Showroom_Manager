@@ -4,8 +4,6 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import streamlit as st
 import pandas as pd
 from database import get_stats, get_customers, get_payments, get_overdue_payments
-
-# ── Inline CSS (inherits global theme from app.py) ────────
 st.markdown(
     """
     <style>
