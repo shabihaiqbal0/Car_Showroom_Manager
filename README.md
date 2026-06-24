@@ -82,12 +82,16 @@ The SQLite database (`showroom.db`) is created automatically on first run. Exist
 ## Deploy to GitHub
 
 ```bash
-git init
-git add .
-git commit -m "Car Showroom Manager Streamlit app"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/Car_Showroom_Manager.git
+git remote add origin https://github.com/shabihaiqbal0/Car_Showroom_Manager.git
 git push -u origin main
+```
+
+Repository URL: **https://github.com/shabihaiqbal0/Car_Showroom_Manager**
+
+### One-command deploy (after `gh auth login`)
+
+```bash
+gh repo create Car_Showroom_Manager --public --source=. --remote=origin --push --description "Car Showroom installment management app"
 ```
 
 ---

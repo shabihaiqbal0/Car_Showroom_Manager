@@ -7,7 +7,7 @@ if ROOT not in sys.path:
     sys.path.insert(0, ROOT)
 
 import streamlit as st
-from database import create_tables
+from database import create_tables, get_stats
 
 # ── Page Config — MUST be the very first Streamlit call ──────────────────────
 st.set_page_config(
@@ -119,7 +119,9 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# ── Quick-nav cards ───────────────────────────────────────────────────────────
+# ── Quick-nav cards (clickable) ───────────────────────────────────────────────
+stats = get_stats()
+
 col1, col2, col3 = st.columns(3)
 
 with col1:
@@ -137,6 +139,7 @@ with col1:
         """,
         unsafe_allow_html=True,
     )
+    st.page_link("pages/dashboard.py", label="Open Dashboard →", icon="📊", use_container_width=True)
 
 with col2:
     st.markdown(
@@ -153,6 +156,7 @@ with col2:
         """,
         unsafe_allow_html=True,
     )
+    st.page_link("pages/customers.py", label="Manage Customers →", icon="👥", use_container_width=True)
 
 with col3:
     st.markdown(
@@ -169,10 +173,21 @@ with col3:
         """,
         unsafe_allow_html=True,
     )
+    st.page_link("pages/payments.py", label="View Payments →", icon="💳", use_container_width=True)
+
+st.markdown("---")
+
+# ── Live snapshot ─────────────────────────────────────────────────────────────
+st.subheader("Live Overview")
+m1, m2, m3, m4 = st.columns(4)
+m1.metric("Customers", stats["total_customers"])
+m2.metric("Revenue Collected", f"Rs {stats['total_revenue']:,.0f}")
+m3.metric("Pending", f"Rs {stats['pending_amount']:,.0f}")
+m4.metric("Overdue", stats["overdue_count"])
 
 st.markdown(
     "<p style='text-align:center;color:#475569;margin-top:1.5rem;font-size:0.85rem;'>"
-    "Navigate using the sidebar ← to access each section."
+    "Use the buttons above or the sidebar ← to navigate."
     "</p>",
     unsafe_allow_html=True,
 )
