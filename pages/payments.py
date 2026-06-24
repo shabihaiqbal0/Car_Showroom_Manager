@@ -13,8 +13,7 @@ from database import (
     add_payment,
 )
 
-st.set_page_config(page_title="Payments | Car Showroom", page_icon="💳", layout="wide")
-
+# ── Page CSS ──────────────────────────────────────────────────────────────────
 st.markdown(
     """
     <style>

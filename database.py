@@ -46,8 +46,37 @@ def create_tables() -> None:
         );
     """)
 
+    _migrate_schema(conn)
     conn.commit()
     conn.close()
+
+
+def _migrate_schema(conn: sqlite3.Connection) -> None:
+    """Add columns introduced after the initial schema (safe for existing DBs)."""
+    customer_columns = {
+        row[1] for row in conn.execute("PRAGMA table_info(customers)").fetchall()
+    }
+    payment_columns = {
+        row[1] for row in conn.execute("PRAGMA table_info(payments)").fetchall()
+    }
+
+    customer_additions = {
+        "installments_total": "INTEGER NOT NULL DEFAULT 1",
+        "installments_paid": "INTEGER NOT NULL DEFAULT 0",
+        "created_at": "TEXT DEFAULT (datetime('now'))",
+    }
+    payment_additions = {
+        "paid_date": "TEXT",
+        "notes": "TEXT",
+    }
+
+    for column, definition in customer_additions.items():
+        if column not in customer_columns:
+            conn.execute(f"ALTER TABLE customers ADD COLUMN {column} {definition}")
+
+    for column, definition in payment_additions.items():
+        if column not in payment_columns:
+            conn.execute(f"ALTER TABLE payments ADD COLUMN {column} {definition}")
 
 
 # ─────────────────────────── CUSTOMERS ────────────────────────────────────────
@@ -246,3 +275,7 @@ def get_stats() -> dict:
         "pending_amount": pending_amount,
         "overdue_count": overdue_count,
     }
+
+
+# Ensure tables exist whenever the database module is imported (pages or home).
+create_tables()

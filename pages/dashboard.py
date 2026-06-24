@@ -5,9 +5,7 @@ import streamlit as st
 import pandas as pd
 from database import get_stats, get_customers, get_payments, get_overdue_payments
 
-st.set_page_config(page_title="Dashboard | Car Showroom", page_icon="📊", layout="wide")
-
-# ── Inline CSS (inherits global, but pages need their own page_config) ────────
+# ── Inline CSS (inherits global theme from app.py) ────────
 st.markdown(
     """
     <style>
